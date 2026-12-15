@@ -1,0 +1,124 @@
+/* GATHER styles. Colours are defined once here - change them to re-theme the app. */
+:root {
+  --green-900: #0f3d2a;
+  --green-700: #1b7a4b;
+  --green-500: #2e9e63;
+  --green-100: #e3f3ea;
+  --bg: #f4f9f6;
+  --line: #d9e6de;
+  --text: #17261e;
+  --muted: #5d7266;
+  --danger: #b3261e;
+  --warn: #8a5a00;
+  --warn-bg: #fff3d6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; display: flex; min-height: 100vh;
+  font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text); background: var(--bg);
+}
+h1, h2 { margin: 0; }
+h2 { font-size: 17px; margin-bottom: 12px; }
+
+/* Sidebar */
+.sidebar { width: 230px; flex: none; background: var(--green-900); color: #fff; padding: 20px 14px; }
+.brand { display: flex; gap: 10px; align-items: center; margin: 0 6px 26px; }
+.brand strong { display: block; font-size: 19px; letter-spacing: .06em; }
+.brand small { color: #a9d3bc; font-size: 12px; }
+.logo { width: 38px; height: 38px; border-radius: 10px; background: #fff; color: var(--green-700);
+  display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+#nav { display: flex; flex-direction: column; gap: 4px; }
+#nav button { text-align: left; padding: 10px 12px; border: 0; border-radius: 8px; cursor: pointer;
+  background: none; color: #d4ebdd; font: inherit; }
+#nav button:hover { background: rgba(255, 255, 255, .1); }
+#nav button.active { background: #fff; color: var(--green-900); font-weight: 600; }
+
+/* Main area */
+main { flex: 1; min-width: 0; padding: 24px 32px 48px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  flex-wrap: wrap; margin-bottom: 22px; }
+.topbar h1 { font-size: 26px; }
+#eventPicker { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+#eventPicker.hidden { display: none; }
+
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--green-500);
+  border-radius: 12px; padding: 16px 18px; }
+.card .value { font-size: 34px; font-weight: 700; color: var(--green-700); line-height: 1.2; }
+.card .label { font-weight: 600; }
+.card .note { color: var(--muted); font-size: 13px; }
+.hint { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
+.empty { text-align: center; color: var(--muted); padding: 36px 12px; }
+
+/* Forms and buttons */
+input, select { font: inherit; padding: 8px 10px; border: 1px solid #b9cfc1; border-radius: 8px; background: #fff; }
+input:focus, select:focus, button:focus-visible { outline: 3px solid #9fd8b8; outline-offset: 1px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.row label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; flex: 1; min-width: 170px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.toolbar .grow { flex: 1; }
+.btn { padding: 8px 16px; border: 1px solid var(--green-700); border-radius: 8px; background: var(--green-700);
+  color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn:hover { background: var(--green-900); }
+.btn.ghost { background: #fff; color: var(--green-700); }
+.btn.ghost:hover { background: var(--green-100); }
+.btn.danger { background: #fff; color: var(--danger); border-color: #e0b4b0; }
+.btn.danger:hover { background: #fdecea; }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-size: 13px; font-weight: 600; background: #f8fbf9; }
+td.actions { text-align: right; }
+td.actions .btn { margin-left: 6px; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 600;
+  background: var(--green-100); color: var(--green-700); }
+.badge.wait { background: var(--warn-bg); color: var(--warn); }
+.badge.sample { background: #e8e8f7; color: #3b3b8a; margin-left: 6px; }
+.badge.muted { background: #eef1ef; color: var(--muted); }
+.bar { width: 64px; height: 8px; background: var(--green-100); border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+.bar span { display: block; height: 100%; background: var(--green-500); }
+.banner { background: #eef0fb; border: 1px solid #cfd3f1; color: #3b3b8a; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
+
+/* Dialog and toast */
+dialog { border: 0; border-radius: 14px; padding: 24px; width: min(420px, 92vw); box-shadow: 0 10px 40px rgba(0, 0, 0, .25); }
+dialog::backdrop { background: rgba(15, 61, 42, .45); }
+dialog form { display: flex; flex-direction: column; gap: 12px; }
+dialog label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+#toast { position: fixed; right: 20px; bottom: 20px; max-width: 360px; padding: 12px 16px; border-radius: 10px;
+  background: var(--green-900); color: #fff; opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: .2s; z-index: 10; }
+#toast.show { opacity: 1; transform: none; }
+#toast.error { background: var(--danger); }
+
+/* Login screen: shown instead of the app until someone logs in */
+#loginScreen { display: none; flex: 1; align-items: center; justify-content: center; padding: 20px; }
+body.locked #loginScreen { display: flex; }
+body.locked .sidebar, body.locked main { display: none; }
+.login-box { width: 100%; max-width: 360px; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.login-box .logo { background: var(--green-700); color: #fff; margin: 0 auto; }
+.login-box h1 { font-size: 26px; letter-spacing: .06em; }
+.login-box p { margin: 0; color: var(--muted); font-size: 14px; }
+.login-box label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; text-align: left; }
+#loginError { color: var(--danger); min-height: 1.2em; font-weight: 600; }
+#nav button.logout { margin-top: 18px; border: 1px solid rgba(255, 255, 255, .3); }
+.login-box label[hidden] { display: none; }
+.linkbtn { background: none; border: 0; padding: 4px; font: inherit; font-size: 14px; cursor: pointer;
+  color: var(--green-700); text-decoration: underline; }
+
+/* Small screens: sidebar becomes a top bar */
+@media (max-width: 800px) {
+  body { flex-direction: column; }
+  .sidebar { width: auto; padding: 12px; }
+  .brand { margin-bottom: 10px; }
+  #nav { flex-direction: row; overflow-x: auto; }
+  #nav button { white-space: nowrap; }
+  #nav button.logout { margin-top: 0; }
+  main { padding: 16px; }
+}

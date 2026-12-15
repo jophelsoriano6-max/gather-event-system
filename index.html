@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GATHER – Event Registration and Attendance Management</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="locked">
+  <section id="loginScreen">
+    <form id="loginForm" class="login-box" autocomplete="on">
+      <span class="logo">G</span>
+      <h1>GATHER</h1>
+      <p>Event registration and attendance management</p>
+      <label>Username <input name="username" autocomplete="username" required autofocus></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <label id="confirmRow" hidden>Confirm password <input name="confirm" type="password" autocomplete="new-password"></label>
+      <p id="loginError" role="alert"></p>
+      <button class="btn" id="loginSubmit" type="submit">Log in</button>
+      <button class="linkbtn" id="modeToggle" type="button" data-act="toggle-signup">New here? Create an account</button>
+    </form>
+  </section>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">G</span>
+      <div><strong>GATHER</strong><small>Registration &amp; attendance</small></div>
+    </div>
+    <nav id="nav">
+      <button data-view="dashboard">Dashboard</button>
+      <button data-view="events">Events</button>
+      <button data-view="participants">Participants</button>
+      <button data-view="attendance">Attendance</button>
+      <button data-view="waitlist">Waitlist</button>
+      <button data-view="reports">Reports</button>
+      <button data-act="logout" class="logout">Log out</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <h1 id="title">Dashboard</h1>
+      <label id="eventPicker">Event
+        <select id="eventSelect"></select>
+      </label>
+    </header>
+    <div id="view"></div>
+  </main>
+
+  <dialog id="eventDialog">
+    <form id="eventForm" method="dialog">
+      <h2 id="eventDialogTitle">New event</h2>
+      <input type="hidden" id="eventId">
+      <label>Event name <input id="eventName" required maxlength="120"></label>
+      <label>Date and time <input id="eventDate" type="datetime-local" required></label>
+      <label>Venue <input id="eventVenue" required maxlength="120"></label>
+      <label>Maximum capacity <input id="eventCapacity" type="number" min="1" required></label>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-act="close-dialog">Cancel</button>
+        <button type="submit" class="btn">Save event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
